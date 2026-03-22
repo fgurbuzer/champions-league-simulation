@@ -4,7 +4,6 @@ This README would normally document whatever steps are necessary to get your app
 
 # Champions League Simulation
 
-
 In this simulation, there will be a group of football teams, and the simulation will show match results and the league table.
 
 ### Prerequisites
@@ -13,6 +12,21 @@ In this simulation, there will be a group of football teams, and the simulation 
 - Node (node-v16.20.2 min required)
 - npm
 - Composer
+
+### Features
+- User authentication (login, logout)
+- Team creation and management
+- Simulate Champions League matches
+- Draw and winner detection
+- Reset and replay games
+- Interactive UI using Vue.js
+
+### Tech Stack
+- Backend: Laravel 8.7.5
+- Frontend: Vue.js 2
+- Database: MySQL
+- Containerization: Docker + Sail
+- Testing: PHPUnit
 
 ### How do I get set up? ###
 
@@ -27,84 +41,60 @@ In this simulation, there will be a group of football teams, and the simulation 
 
 1. **Clone the repository**
     
-   ```bash
-   git clone https://firatgurbuzerleo@bitbucket.org/firatgurbuzerleo/champions_league_simulation.git
-   cd champions_league_simulation
-   ```
+```bash
+git clone https://github.com/fgurbuzer/champions-league-simulation.git
+cd champions-league-simulation
+```
 2. **Create environment file**
    
-   ```bash
-   cp .env.example .env
-   ```
-3. **Create database docker container (optional) you can use different approach and change .env file database settings**
+```bash
+cp .env.example .env
+```
    
-   application and (mysql,redis) are different two independent docker containers 
-   comminicate via network. .env.example file is ready to use.
+3. **Build Docker environment**
    
-   inside champions_league_simulation folder
-   ```bash
-   cd database_docker
-   docker-compose up -d
-   
-   inside this container create database name 'chl_db'
-   ```  
-   
-4. **Create storage folder**
-   
-   ```bash
-   mkdir -p storage/{app/public,framework/{cache,sessions,testing,views},logs}
-   chmod -R 775 storage
-   
-   php artisan storage:link
-   
-   ```
-   
-5. **Install Composer**
-   
-   ```bash
-   php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-   php -r "if (hash_file('sha384', 'composer-setup.php') === 'c8b085408188070d5f52bcfe4ecfbee5f727afa458b2573b8eaaf77b3419b0bf2768dc67c86944da1544f06fa544fd47') { echo 'Installer verified'.PHP_EOL; } else { echo 'Installer corrupt'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
-   php composer-setup.php
-   php -r "unlink('composer-setup.php');"
-   
-   Run composer install or php composer.phar install
-   Run php artisan key:generate
-   ```
-   
-6. **Run Laravel Sail to up application docker container**
-   
-   ```bash
-   ./vendor/bin/sail up
-   ```
-7. **Create migrations for database**
-    
-    after creating 'chl_db' it will migrate (step 3)
-    <container_name> = champions_league_simulation-chl_sim-1
+```bash
+./vendor/bin/sail up
+```
 
-   ```bash
-   docker exec -it champions_league_simulation-chl_sim-1 php artisan migrate --seed
-   ```
+4. **Install PHP & Node dependencies**
 
-8. **Install frontend dependencies**
-   
-   ```bash
-   npm install
-   docker exec -it champions_league_simulation-chl_sim-1 yarn install
-   
-   yarn watch (if you want to edit frontend files)
-   ```
-9. **Run Unit test**
-   
-   ```bash
-   php artisan test --filter=FixtureTest
-   ```
+```bash
+./vendor/bin/sail composer install
+./vendor/bin/sail npm install
+```
 
-10. **Application login credentials**
+5. **Generate application key**
+
+```bash
+./vendor/bin/sail artisan key:generate
+```
+
+6. **Create migrations for database**
+
+```bash
+./vendor/bin/sail artisan migrate --seed
+```
+
+7. **Install frontend dependencies**
+   
+```bash
+./vendor/bin/sail npm run dev
+```
+
+8. **Application login credentials**
     
 
    - http://localhost:8105/
    - username: firat_gurbuzer@yahoo.com
    - password: 12qw
+
+9. **Run Unit test**
+   
+```bash
+php artisan test --filter=FixtureTest
+```
+
 
 11. **Application flow and some basic information**
    
@@ -130,15 +120,6 @@ In this simulation, there will be a group of football teams, and the simulation 
         * simulate_week_marks_games_played_and_increases_current_week
     
    
-
-
-
-
-
-
-
-
-
 
 
 ### Contribution guidelines ###
