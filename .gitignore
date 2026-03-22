@@ -1,0 +1,47 @@
+## Generic files
+*~
+*.DS_Store
+*.swp
+*.out
+Thumbs.db
+
+## IDE files
+# php storm
+.idea
+# zend studio
+.buildpath
+.project
+.settings
+# sublime text
+.sublime-project
+.sublime-workspace
+# netbeans
+nbproject
+# nvm
+.nvmrc
+
+## Application
+/node_modules
+/public/hot
+/public/storage
+/public/archive
+/storage/*.key
+/vendor
+/.env
+/.env-production
+.env.backup
+
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/sources
+/storage
+composer.phar
+**/node_modules/
+
+
+
+/infrastructure/docker-compose-lamp/data/*
+/infrastructure/docker-compose-lamp/logs/

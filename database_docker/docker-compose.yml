@@ -1,0 +1,42 @@
+services:
+    php-apache-environment:
+        container_name: php-apache
+        build:
+            context: ./php
+            dockerfile: Dockerfile
+        depends_on:
+            - db
+            - redis
+        volumes:
+            - ./site/:/var/www/html/
+        ports:
+            - 8000:80
+        networks:
+             - my-network
+    db:
+        container_name: db
+        image: mysql:8.0
+        environment:
+            MYSQL_ROOT_PASSWORD: '1q'
+        ports:
+            - "9906:3306"
+        volumes:
+            - my-datavolume:/var/lib/mysql
+        networks:
+            - my-network
+    redis:
+        image: redis:6.2-alpine
+        restart: always
+        ports:
+          - '6380:6379'
+        command: redis-server --save 20 1 --loglevel warning --requirepass eYVX7EwVmmxKPCDmwMtyKVge8oLd2t81
+        volumes: 
+          - ./redis:/data
+        networks:
+          - my-network
+volumes:
+  my-datavolume:
+networks:
+    my-network:
+        name: my-network
+        driver: bridge

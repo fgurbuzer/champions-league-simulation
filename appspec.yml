@@ -1,0 +1,10 @@
+version: 0.0
+os: linux
+files:
+  - source: ./
+    destination: /tmp/e-create/
+hooks:
+  AfterInstall:
+    - location: deploy-scripts/after_install.php
+      timeout: 300
+      runas: root

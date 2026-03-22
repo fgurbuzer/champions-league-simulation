@@ -1,0 +1,50 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css?family=Nunito');
+
+// Variables
+@import 'variables';
+@import 'fonts';
+
+
+
+// Bootstrap
+@import '~bootstrap/scss/bootstrap';
+
+html,body,#app,.content-wrapper{
+  height: 100%;
+  font-family: Lato,"Open Sans";
+  font-weight: 400;
+  background: rgb(235,235,241);
+  color: #003763;
+}
+
+#app {
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  height: 100%;
+  margin-top: 0;
+}
+h2.styled-header{
+  font-size:22px;
+  font-weight:500;
+  margin-bottom:25px;
+}
+
+// Variables
+
+
+@import 'general';
+@import 'validate';
+@import 'ckeditor';
+@import 'navbar';
+@import 'topbar';
+@import 'mainpage';
+@import 'header';
+@import 'footer';
+@import 'campaign';
+@import 'landing';
+
+//@import '../../node_modules/themify-icons/themify-icons/themify-icons';
+

@@ -1,0 +1,29 @@
+version: 0.2
+
+#env:
+#  variables:
+#    key: "value"
+#    key: "value"
+#  parameter-store:
+#    key: "value"
+#    key: "value"
+
+
+phases:
+  build:
+    commands:
+      - mkdir -p storage/logs && mkdir -p storage/framework/cache/data
+      - mkdir storage/framework/sessions
+      - mkdir storage/framework/testing
+      - mkdir storage/framework/views
+      - chmod +rx deploy-scripts/update_composer.sh
+      - deploy-scripts/update_composer.sh
+
+artifacts:
+  files:
+    - '**/*'
+
+#  post_build:
+#    commands:
+#      - command
+#      - command
