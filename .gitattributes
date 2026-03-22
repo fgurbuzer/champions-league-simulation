@@ -1,0 +1,7 @@
+*.php linguist-language=PHP
+*.vue linguist-language=JavaScript
+*.js linguist-language=JavaScript
+
+/vendor/* linguist-vendored
+/public/* linguist-vendored
+/node_modules/* linguist-vendored
